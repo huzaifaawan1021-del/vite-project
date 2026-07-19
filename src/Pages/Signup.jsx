@@ -18,12 +18,14 @@ const Signup = () => {
 
   .then((userCredential) => {
     const user = userCredential.user;
+    console.log('Created user:', user);
     message.success('Account created successfully!');
     navigate('/Home'); 
 
   })
   .catch((error) => {
     const errorCode = error.code;
+    console.log('Error code:', errorCode);
     const errorMessage = error.message;
     message.error(`Error: ${errorMessage}`);
   });

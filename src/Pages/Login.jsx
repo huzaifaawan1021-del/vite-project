@@ -15,11 +15,13 @@ const Login = () => {
    signInWithEmailAndPassword(auth, email, password)
   .then((userCredential) => {
     const user = userCredential.user;
+    console.log('Logged in user:', user);
     message.success('Logged in successfully!');
 
   })
   .catch((error) => {
     const errorCode = error.code;
+    console.log('Error code:', errorCode);
     const errorMessage = error.message;
     message.error(`Error: ${errorMessage}`);
   });
